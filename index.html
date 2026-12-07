@@ -31,6 +31,12 @@ canvas.wave{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events
 .cta-btn:hover{background:rgba(0,196,212,.08);box-shadow:0 0 28px rgba(0,196,212,.15)}
 
 .story-wrap{background:linear-gradient(180deg,#04080C,#060E12);padding:72px 40px}
+.story-inner{display:flex;align-items:center;gap:56px;max-width:900px;margin:0 auto}
+.story-img{width:340px;min-width:280px;border-radius:4px;border:0.5px solid rgba(201,168,76,.2);box-shadow:0 0 60px rgba(201,168,76,.08);flex-shrink:0}
+.story-text{flex:1;text-align:left}
+.story-text .section-title{text-align:left}
+.story-text .story-body{text-align:left;margin-left:0}
+@media(max-width:700px){.story-inner{flex-direction:column}.story-img{width:100%;min-width:unset}.story-text .section-title,.story-text .story-body{text-align:center}.story-text .story-body{margin-left:auto}}
 .section-label{font-size:11px;letter-spacing:.5em;color:var(--gold-dim);text-align:center;margin-bottom:12px;text-transform:uppercase}
 .section-title{font-size:clamp(20px,2.8vw,28px);font-weight:300;color:var(--text-gold);text-align:center;letter-spacing:.12em;line-height:1.75}
 .story-body{font-size:14px;line-height:2.2;color:var(--text-muted);text-align:center;margin-top:28px;max-width:640px;margin-left:auto;margin-right:auto}
@@ -95,17 +101,20 @@ footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
 </section>
 
 <div class="story-wrap">
-  <div style="max-width:900px;margin:0 auto">
-    <p class="section-label">關於語光龍行</p>
-    <h2 class="section-title">從計算數字<br>到看見靈魂</h2>
-    <p class="story-body">
-      我帶著會計的理性頭腦走入靈性世界——<br>
-      經過靈魂暗夜，踏入一生的自我探索。<br><br>
-      每一次靈魂帶領的催眠，每一次牌卡的占卜，<br>
-      我們看見的不只是外在的行為，而是信念。<br>
-      是那些深埋在潛意識底層、等待被看見的真相。<br><br>
-      <span style="color:var(--text-gold)">語光龍行，是一個讓你看見自己的空間。</span>
-    </p>
+  <div class="story-inner">
+    <img class="story-img" src="https://raw.githubusercontent.com/light-the-soul/DragonLight/main/333.png" alt="語光龍行 療癒工具">
+    <div class="story-text">
+      <p class="section-label">關於語光龍行</p>
+      <h2 class="section-title">從計算數字<br>到看見靈魂</h2>
+      <p class="story-body">
+        我帶著會計的理性頭腦走入靈性世界——<br>
+        經過靈魂暗夜，踏入一生的自我探索。<br><br>
+        每一次靈魂帶領的催眠，每一次牌卡的占卜，<br>
+        我們看見的不只是外在的行為，而是信念。<br>
+        是那些深埋在潛意識底層、等待被看見的真相。<br><br>
+        <span style="color:var(--text-gold)">語光龍行，是一個讓你看見自己的空間。</span>
+      </p>
+    </div>
   </div>
 </div>
 
