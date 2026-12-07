@@ -23,8 +23,10 @@ body{background:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;color
 .nav a+a{border-left:0.5px solid rgba(0,196,212,.1)}
 
 /* HERO */
+canvas.wave{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .hero{padding:120px 40px 60px;text-align:center;background:linear-gradient(175deg,#04080C 0%,#071018 60%,#041214 100%);position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(ellipse,rgba(0,196,212,.04) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1}
 .hero-label{font-size:11px;letter-spacing:.5em;color:var(--gold-dim);margin-bottom:20px}
 .hero-title{font-size:clamp(28px,5vw,46px);font-weight:300;color:var(--text-gold);letter-spacing:.18em;line-height:1.6;text-shadow:0 0 60px rgba(0,196,212,.15),0 0 30px rgba(201,168,76,.2)}
 .gold-line{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
@@ -102,16 +104,20 @@ body{background:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;color
 <!-- NAV -->
 <nav class="nav">
   <a href="index.html">回首頁</a>
-  <a href="library.html">靈魂圖書館</a>
+  <a href="library.html">光的書庫</a>
   <a href="https://lin.ee/OZrtdg3" target="_blank">聯繫我</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
+  <canvas class="wave" id="waveHero"></canvas>
+  <canvas class="wave" id="rippleHero"></canvas>
+  <div class="hero-content">
   <p class="hero-label">語光龍行 · 服務方案</p>
   <h1 class="hero-title">選擇適合你的方案</h1>
   <div class="gold-line"></div>
   <p class="hero-sub">黑龍傳訊 ✦ 龍訊息 ✦ 催眠療癒</p>
+  </div>
 </section>
 
 <!-- PRICING -->
@@ -226,7 +232,7 @@ body{background:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;color
   </div>
 
   <!-- SCOPE -->
-  <p class="section-title">— 服務範圍 —</p>
+  <p class="section-title">— 療育範圍 —</p>
   <div class="scope-wrap">
     <div class="scope-grid">
       <div class="scope-group">
@@ -309,5 +315,29 @@ body{background:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;color
   <div class="footer-copy">© 2024 light_the_soul · 龍の力 × 天使靈氣 × NGH認證</div>
 </footer>
 
+<script>
+function initWave(id,tOff){
+  var c=document.getElementById(id);if(!c)return;var ctx=c.getContext('2d'),par=c.parentElement,W,H,t=tOff||0,waves=[{freq:.018,amp:6,spd:.4,a:.03,col:'0,196,212',w:.6},{freq:.012,amp:9,spd:.25,a:.025,col:'201,168,76',w:.5},{freq:.022,amp:4,spd:.55,a:.02,col:'0,196,212',w:.4}],streaks=[];
+  function resize(){W=c.width=par.offsetWidth;H=c.height=par.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  function mkS(){var iC=Math.random()>.35;streaks.push({x:Math.random()*W,y:Math.random()*H,len:80+Math.random()*140,angle:Math.PI*(.05+Math.random()*.25),alpha:iC?.12+Math.random()*.12:.06+Math.random()*.08,speed:.5+Math.random()*.6,progress:0,col:iC?'0,196,212':'201,168,76',width:iC?1.2:.7});}
+  setInterval(mkS,1200);mkS();mkS();
+  function draw(){
+    ctx.clearRect(0,0,W,H);t+=.008;
+    waves.forEach(function(w){var rows=Math.ceil(H/24);for(var r=0;r<rows;r++){var baseY=r*24+12;ctx.beginPath();for(var x=0;x<=W;x+=2){var y=baseY+Math.sin(x*w.freq+t*w.spd+r*.9)*w.amp;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.strokeStyle='rgba('+w.col+','+(w.a*(0.3+0.7*(r/rows)))+')';ctx.lineWidth=w.w;ctx.stroke();}});
+    streaks=streaks.filter(function(s){s.progress+=s.speed;var x2=s.x+Math.cos(s.angle)*s.progress,y2=s.y+Math.sin(s.angle)*s.progress,x1=s.x+Math.cos(s.angle)*Math.max(0,s.progress-50),y1=s.y+Math.sin(s.angle)*Math.max(0,s.progress-50),g=ctx.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,'rgba('+s.col+',0)');g.addColorStop(.5,'rgba('+s.col+','+s.alpha*(1-s.progress/s.len*.5)+')');g.addColorStop(1,'rgba('+s.col+',0)');ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=g;ctx.lineWidth=s.width;ctx.stroke();return s.progress<s.len+50;});
+    requestAnimationFrame(draw);}
+  draw();}
+function initRipples(id){
+  var c=document.getElementById(id);if(!c)return;var ctx=c.getContext('2d'),par=c.parentElement,W,H,drops=[];
+  function resize(){W=c.width=par.offsetWidth;H=c.height=par.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  function mk(){var iC=Math.random()>.3;drops.push({x:Math.random()*W,y:Math.random()*H,r:0,max:60+Math.random()*110,a:iC?.14+Math.random()*.1:.07+Math.random()*.07,sp:.4+Math.random()*.5,col:iC?'0,196,212':'201,168,76'});}
+  setInterval(mk,800);mk();mk();mk();
+  function draw(){ctx.clearRect(0,0,W,H);drops=drops.filter(function(d){d.r+=d.sp;var p=d.r/d.max,a=d.a*(1-p);ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.strokeStyle='rgba('+d.col+','+a+')';ctx.lineWidth=.8;ctx.stroke();if(d.r>20){ctx.beginPath();ctx.arc(d.x,d.y,d.r*.55,0,Math.PI*2);ctx.strokeStyle='rgba('+d.col+','+(a*.4)+')';ctx.lineWidth=.4;ctx.stroke();}return d.r<d.max;});requestAnimationFrame(draw);}
+  draw();}
+initWave('waveHero',0);
+initRipples('rippleHero');
+</script>
 </body>
 </html>
