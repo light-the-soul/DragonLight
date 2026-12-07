@@ -321,7 +321,7 @@ function initWave(id,tOff){
   function resize(){W=c.width=par.offsetWidth;H=c.height=par.offsetHeight}
   resize();window.addEventListener('resize',resize);
   function mkS(){var iC=Math.random()>.35;streaks.push({x:Math.random()*W,y:Math.random()*H,len:80+Math.random()*140,angle:Math.PI*(.05+Math.random()*.25),alpha:iC?.12+Math.random()*.12:.06+Math.random()*.08,speed:.5+Math.random()*.6,progress:0,col:iC?'0,196,212':'201,168,76',width:iC?1.2:.7});}
-  setInterval(mkS,1200);mkS();mkS();
+  setInterval(mkS,600);mkS();mkS();mkS();mkS();mkS();
   function draw(){
     ctx.clearRect(0,0,W,H);t+=.008;
     waves.forEach(function(w){var rows=Math.ceil(H/24);for(var r=0;r<rows;r++){var baseY=r*24+12;ctx.beginPath();for(var x=0;x<=W;x+=2){var y=baseY+Math.sin(x*w.freq+t*w.spd+r*.9)*w.amp;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.strokeStyle='rgba('+w.col+','+(w.a*(0.3+0.7*(r/rows)))+')';ctx.lineWidth=w.w;ctx.stroke();}});
