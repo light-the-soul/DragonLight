@@ -320,7 +320,7 @@ function initWave(id,tOff){
   var c=document.getElementById(id);if(!c)return;var ctx=c.getContext('2d'),par=c.parentElement,W,H,t=tOff||0,waves=[{freq:.018,amp:6,spd:.4,a:.03,col:'0,196,212',w:.6},{freq:.012,amp:9,spd:.25,a:.025,col:'201,168,76',w:.5},{freq:.022,amp:4,spd:.55,a:.02,col:'0,196,212',w:.4}],streaks=[];
   function resize(){W=c.width=par.offsetWidth;H=c.height=par.offsetHeight}
   resize();window.addEventListener('resize',resize);
-  function mkS(){var iC=Math.random()>.35;streaks.push({x:Math.random()*W,y:Math.random()*H,len:80+Math.random()*140,angle:Math.PI*(.05+Math.random()*.25),alpha:iC?.12+Math.random()*.12:.06+Math.random()*.08,speed:.5+Math.random()*.6,progress:0,col:iC?'0,196,212':'201,168,76',width:iC?1.2:.7});}
+  function mkS(){var iC=Math.random()>.35;streaks.push({x:Math.random()*W,y:Math.random()*H,len:120+Math.random()*180,angle:Math.PI*(.05+Math.random()*.25),alpha:iC?.5+Math.random()*.4:.3+Math.random()*.3,speed:.3+Math.random()*.4,progress:0,col:iC?'0,196,212':'201,168,76',width:iC?1.8:1.2});}
   setInterval(mkS,600);mkS();mkS();mkS();mkS();mkS();
   function draw(){
     ctx.clearRect(0,0,W,H);t+=.008;
