@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>靈魂圖書館 — 語光龍行</title>
+<title>與龍對話 — 語光龍行</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -26,7 +26,7 @@ body{background:var(--bg);font-family:'Noto Serif TC',serif;color:var(--amber-so
 .hero-divider{width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:0 auto 18px}
 .hero-sub{font-size:12px;color:var(--text-muted);letter-spacing:.18em;line-height:1.9}
 
-.controls{display:flex;align-items:center;justify-content:space-between;padding:24px 32px 14px;flex-wrap:wrap;gap:14px}
+.controls{max-width:940px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:24px 32px 14px;flex-wrap:wrap;gap:14px}
 .filter-wrap{display:flex;border:0.5px solid var(--card-border);border-radius:3px;overflow:hidden}
 .filter-btn{padding:9px 18px;font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:.22em;color:var(--text-muted);background:transparent;border:none;cursor:pointer;transition:all .3s}
 .filter-btn.active{background:rgba(180,130,60,0.12);color:var(--amber)}
@@ -36,8 +36,9 @@ body{background:var(--bg);font-family:'Noto Serif TC',serif;color:var(--amber-so
 .sort-btn{font-size:10px;color:var(--text-muted);letter-spacing:.18em;background:transparent;border:0.5px solid rgba(180,130,60,0.15);padding:5px 10px;border-radius:2px;cursor:pointer;font-family:'Noto Serif TC',serif;transition:all .3s}
 .sort-btn.active{color:var(--amber);border-color:rgba(180,130,60,0.35)}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:8px 32px 80px;max-width:1100px;margin:0 auto}
-.card{background:var(--paper);border-radius:3px;padding:26px 24px 20px;cursor:pointer;transition:transform .3s,box-shadow .3s;border:0.5px solid rgba(120,80,20,0.18);box-shadow:0 2px 16px rgba(0,0,0,0.35);position:relative;overflow:hidden}
+.cards{display:block;column-count:2;column-gap:18px;padding:8px 32px 80px;max-width:940px;margin:0 auto}
+@media(max-width:700px){.cards{column-count:1}}
+.card{break-inside:avoid;margin-bottom:18px;background:var(--paper);border-radius:3px;padding:26px 24px 20px;cursor:pointer;transition:transform .3s,box-shadow .3s;border:0.5px solid rgba(120,80,20,0.18);box-shadow:0 2px 16px rgba(0,0,0,0.35);position:relative;overflow:hidden}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,0.5)}
 .card-top{position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(180,130,40,0.35),transparent)}
 .card-lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 26px,rgba(100,70,20,0.05) 26px,rgba(100,70,20,0.05) 27px);pointer-events:none}
@@ -53,7 +54,7 @@ body{background:var(--bg);font-family:'Noto Serif TC',serif;color:var(--amber-so
 .heart-btn.liked{color:#c0392b}
 .heart-btn span{font-size:10px;letter-spacing:.1em}
 
-.empty{text-align:center;padding:60px;color:var(--text-muted);font-size:12px;letter-spacing:.2em;grid-column:1/-1}
+.empty{text-align:center;padding:60px;color:var(--text-muted);font-size:12px;letter-spacing:.2em;column-span:all}
 
 .particle-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .dot{position:absolute;border-radius:50%;animation:floatUp linear infinite;opacity:0}
@@ -88,6 +89,25 @@ body{background:var(--bg);font-family:'Noto Serif TC',serif;color:var(--amber-so
 .modal-date{font-size:10px;color:var(--ink3);letter-spacing:.2em;margin-bottom:22px;padding-bottom:16px;border-bottom:0.5px solid rgba(120,80,20,0.18)}
 .modal-body{font-size:13px;color:var(--ink2);line-height:2.2}
 .modal-body p+p{margin-top:1em}
+/* 短卡片：對話直接顯示在卡片上 */
+.card.inline{cursor:default}
+.card.inline:hover{transform:none;box-shadow:0 2px 16px rgba(0,0,0,0.35)}
+.card.inline .dlg-scene{margin-bottom:18px}
+.card.inline .dlg-row:last-of-type,.card.inline .dlg-note:last-child{margin-bottom:0}
+.card.inline .dlg-bubble{font-size:12.5px;line-height:1.95}
+/* 對話呈現 */
+.dlg-scene{font-size:12px;color:var(--ink3);letter-spacing:.08em;line-height:2;padding-left:12px;border-left:2px solid rgba(180,100,20,.35);margin-bottom:22px}
+.dlg-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:16px}
+.dlg-row.me{flex-direction:row-reverse}
+.dlg-avatar{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(120,80,20,.1);border:0.5px solid rgba(120,80,20,.2)}
+.dlg-row.dragon .dlg-avatar{background:#2C1F0E;border-color:#7A5218}
+.dlg-bubble{max-width:calc(100% - 52px);padding:12px 16px;border-radius:4px 14px 14px 14px;font-size:13px;line-height:2;letter-spacing:.04em}
+.dlg-row.dragon .dlg-bubble{background:#2C1F0E;color:#F2D5A0;border:0.5px solid #7A5218}
+.dlg-row.me .dlg-bubble{background:rgba(196,122,42,.12);color:var(--ink);border:0.5px solid rgba(180,100,20,.25);border-radius:14px 4px 14px 14px}
+.dlg-text{font-size:13px;color:var(--ink2);letter-spacing:.05em;line-height:2.1;margin-bottom:14px}
+.dlg-text:last-child{margin-bottom:0}
+.dlg-after{font-size:12px;color:var(--ink2);letter-spacing:.06em;line-height:2;margin:6px 0 2px;text-align:center}
+.dlg-note{text-align:center;font-size:11px;color:var(--ink3);letter-spacing:.12em;margin:-4px 0 16px}
 
 footer{background:#060402;padding:24px 32px;text-align:center;border-top:0.5px solid rgba(180,130,60,0.08)}
 footer p{font-size:10px;color:var(--gold-dim);letter-spacing:.35em}
@@ -103,16 +123,17 @@ footer p{font-size:10px;color:var(--gold-dim);letter-spacing:.35em}
 <section class="hero" style="position:relative">
   <div class="particle-wrap" id="heroParticles"></div>
   <p class="hero-label">那些被看見的時刻</p>
-  <h1 class="hero-title">靈魂圖書館</h1>
+  <h1 class="hero-title">與龍對話</h1>
   <div class="hero-divider"></div>
-  <p class="hero-sub">催眠的旅程 · 靈魂的共鳴 · 靜心的畫面<br>每一則，都來自內在的真實</p>
+  <p class="hero-sub">龍訊息．對話紀錄</p>
 </section>
 
 <div class="controls">
   <div class="filter-wrap">
     <button class="filter-btn active" id="f-all">全部</button>
-    <button class="filter-btn" id="f-hypno">催眠小故事</button>
-    <button class="filter-btn" id="f-journal">日常筆記</button>
+    <button class="filter-btn" id="f-message">龍訊息</button>
+    <button class="filter-btn" id="f-dialogue">龍的對話</button>
+    <button class="filter-btn" id="f-story">小故事</button>
   </div>
   <div class="sort-wrap">
     <span class="sort-label">排序</span>
@@ -211,31 +232,96 @@ window.sendMsg = function() {
 <script>
 /*
 ==============================================
-  新增故事教學
+  新增內容教學
 ==============================================
   在下方 stories 陣列裡，複製以下模板並填入內容：
 
   {
     id: [流水號，每篇唯一，數字遞增],
-    type: 'hypno',        // 催眠小故事
-          'journal',      // 日常筆記
-    tag: '催眠小故事',    // 或 '日常筆記'
+    type: 'message',      // 龍訊息
+          'dialogue',     // 龍的對話
+    tag: '龍訊息',        // 或 '龍的對話'
     date: 'YYYY-MM-DD',   // 日期，例如 '2025-06-01'
     title: '你的標題',
     excerpt: '摘要文字，顯示在卡片上，約50字以內',
     body: '<p>第一段</p><p>第二段</p>'
   },
+
+  對話類（龍的對話）可以直接貼 Threads 原文，用 raw 取代 body：
+  {
+    id: 流水號, type: 'dialogue', tag: '龍的對話', date: 'YYYY-MM-DD',
+    title: '標題', excerpt: '卡片摘要',
+    raw: `情境說明（第一段，沒有表情符號開頭）
+
+🐉：龍說的話
+
+😑：你說的話
+（括號整行會顯示成旁白）`
+  },
+  規則：段落以空行分開；🐉 或 🐲 開頭＝龍（靠左、深色氣泡）；其他表情符號開頭＝你（靠右，表情符號當頭像）。
 ==============================================
 */
 var stories=[
-  {id:1,type:'journal',tag:'日常筆記',date:'2026-05-23',
+  {id:1,type:'story',tag:'小故事',date:'2026-05-23',
    title:'是否有好好感受自己',
    excerpt:'每次課題來到眼前，好像都被不斷提醒是否有好好感受自己。就發覺原來我一直以為接受了自己的所有面相，但其實沒有',
    body:'<p>每次課題來到眼前，好像都被不斷提醒是否有好好感受自己。就發覺原來我一直以為接受了自己的所有面相，但其實沒有。</p><p>許對自己太急躁了，批評自己的聲音總是來的很快。</p><p>這次療育剛好很共時，透過家家老師的心龍冥想，做了深度的療育，所以我又重新有力量給予自己了，心龍真的好美呀，感謝家家老師和龍龍的支持🐉</p><p>我依舊是個習慣把自己情緒壓下去的人，我也不習慣尋求幫助。</p><p>但即使節奏很慢，但我確實走在療癒自己的路上，接受自己偶爾就是想擺爛耍廢，也是很重要的事情。</p><p>感謝所有支持我的人和存在😌以及我自己。</p>'},
-  {id:2,type:'hypno',tag:'催眠小故事',date:'2025-04-18',
+  {id:2,type:'story',tag:'小故事',date:'2025-04-18',
    title:'他第一次見到了自己的內在小孩',
    excerpt:'他說沒想到那個小孩這麼小，才四歲左右，坐在牆角，抱著膝蓋。「他看起來很害怕，但其實他只是需要有人陪。」',
    body:'<p>他是一個看起來很理性的人，來做催眠之前說他「不太相信這些」，但願意試試看。</p><p>在催眠裡，他走進了一個昏暗的房間。牆角坐著一個小小的男孩，抱著膝蓋，臉朝著牆。</p><p>他沉默了很久。然後他說：「他看起來很害怕。」</p><p>我問他：那你想對他說什麼？</p><p>他又沉默了更久。最後他說了一句話，聲音很輕：「我在這裡了。」</p><p>後來他告訴我，那是他這輩子第一次對自己說出那句話。</p>'},
+  {id:3,type:'dialogue',tag:'龍的對話',date:'2026-12-27',
+   title:'心輪龍療育課的最後',
+   excerpt:'「你看，你這不是超勇敢的嗎？脆弱又如何，其實所有人都是的，你何必在意，你只需要照顧好自己。」',
+   raw:`今天晚上心輪龍療育課的最後
+
+🐉：你看，你這不是超勇敢的嗎？
+脆弱又如何，其實所有人都是的，你何必在意，你只需要照顧好自己，一切都是你成長的經歷
+
+😑：你真是鞭子與糖果拿捏得很好
+（前面被碎念一大段）`},
+  {id:4,type:'dialogue',tag:'龍的對話',date:'2026-12-20',
+   title:'從日本回來後，龍越來越不客氣',
+   excerpt:'從日本回來後，感覺龍對我越來越不客氣耶',
+   raw:`從日本回來後，感覺龍對我越來越不客氣耶😫
+🐤：為什麼我覺得自己不夠好?
+🐉：啊你就不珍惜自己的輸出呀
+🐤：我有如我所想的一樣棒嗎?
+🐉：你很棒啊，只有你會看低你自己
+
+我直接哭出來🐤🥹但謝謝龍這麼一針見血`},
+  {id:5,type:'story',tag:'小故事',date:'2026-09-12',
+   title:'關於療癒自己的小故事',
+   excerpt:'最近有在療癒內在小孩的時候，看見的，是我兩年前第一次練天使靈氣時的房間畫面',
+   raw:`最近有在療癒內在小孩的時候
+看見的，是我兩年前第一次練天使靈氣時的房間畫面
+
+我現在講的話，和我當初用靈氣時聽到的
+完全一模一樣!!!
+親身體會自己療癒自己😝`},
+  {id:6,type:'message',tag:'龍訊息',date:'2026-10-12',
+   title:'來自鋼鐵時代・紫色鐵甲龍',
+   excerpt:'你與生俱來是讓你自己好好的活著，創造你自己活在當下',
+   raw:`來自<鋼鐵時代-紫色鐵甲龍>
+
+🐉：你與生俱來是讓你自己好好的活著
+創造你自己活在當下
+愛的無限不是對別人的愛無限
+而是對自己的愛 無限包容
+原諒你自己總是看到你自己不夠好 懲罰自己自責
+你對自己的愛與包容才是最重要的`},
+  {id:7,type:'message',tag:'龍訊息',date:'2026-11-10',
+   title:'水晶之光的收尾',
+   excerpt:'允許自己在任何時刻都能輕鬆地覺察，不用緊繃地去適應環境',
+   raw:`晚上自己問了龍龍一些事情順便釋放情緒，最後是水晶之光來做收尾，分享給大家
+
+🐉：允許自己在任何時刻都能輕鬆地覺察，不用緊繃地去適應環境，在呼吸之間、在自然運作當中，你會自然的分辨出你四周環境變化，進而影響你周遭的能量，從你開始`},
+  {id:8,type:'message',tag:'龍訊息',date:'2026-11-12',
+   title:'粉紅鐵甲龍的龍冥想療癒',
+   excerpt:'別讓你的慈悲心，替他人找理由使你受傷、使你犧牲、使你委屈，保護自己是天經地義',
+   raw:`今晚個案後，聽著老師的龍冥想療癒，是粉紅鐵甲龍，也分享給看到的朋友
+
+🐉：別讓你的慈悲心，替他人找理由使你受傷、使你犧牲、使你委屈，保護自己是天經地義，先好好先愛自己，請你看見自己的脆弱，看見你實際的渴望，渴望尊重、渴望支持、渴望無條件的愛，你擁有我們這麼強大靠山的愛，請愛你自己在別人之前`},
 ];
 
 var cur='all', curSort='new';
@@ -245,9 +331,21 @@ function render(){
   var data=stories.filter(function(s){return cur==='all'||s.type===cur;});
   data.sort(function(a,b){return curSort==='new'?new Date(b.date)-new Date(a.date):new Date(a.date)-new Date(b.date);});
   var g=document.getElementById('grid');
-  if(!data.length){g.innerHTML='<div class="empty">這個分類目前還沒有故事。</div>';return;}
+  if(!data.length){g.innerHTML='<div class="empty">這個分類目前還沒有內容。</div>';return;}
   g.innerHTML=data.map(function(s){
     var likedClass=localStorage.getItem('liked_'+s.id)?'liked':'';
+    var inline=s.raw&&s.raw.length<=INLINE_MAX;
+    var heart='<button class="heart-btn '+likedClass+'" id="heart-btn-'+s.id+'" onclick="toggleHeart('+s.id+', this)">♥ <span id="heart-count-'+s.id+'">0</span></button>';
+    if(inline){
+      return '<div class="card inline"><div class="card-top"></div><div class="card-lines"></div>'+
+        '<div class="card-tag">'+s.tag+'</div>'+
+        (hasScene(s.raw)?'':'<div class="card-title">'+s.title+'</div>')+
+        '<div class="card-dialogue" style="position:relative">'+renderDialogue(s.raw)+'</div>'+
+        '<div class="card-footer">'+
+          '<span class="card-date">'+fmt(s.date)+'</span>'+
+          '<div class="card-actions">'+heart+'</div>'+
+        '</div></div>';
+    }
     return '<div class="card"><div class="card-top"></div><div class="card-lines"></div>'+
       '<div class="card-tag">'+s.tag+'</div>'+
       '<div class="card-title" onclick="openM('+s.id+')" style="cursor:pointer">'+s.title+'</div>'+
@@ -255,7 +353,7 @@ function render(){
       '<div class="card-footer">'+
         '<span class="card-date">'+fmt(s.date)+'</span>'+
         '<div class="card-actions">'+
-          '<button class="heart-btn '+likedClass+'" id="heart-btn-'+s.id+'" onclick="toggleHeart('+s.id+', this)">♥ <span id="heart-count-'+s.id+'">0</span></button>'+
+          heart+
           '<span class="card-read" onclick="openM('+s.id+')" style="cursor:pointer">閱讀全文 →</span>'+
         '</div>'+
       '</div></div>';
@@ -264,18 +362,56 @@ function render(){
   data.forEach(function(s){ if(window.listenHearts) listenHearts(s.id); });
 }
 
+var INLINE_MAX=400; // raw 字數在此以內：對話直接顯示在卡片上；超過則顯示摘要，點開閱讀
+function hasScene(raw){
+  var re=/^[\p{Extended_Pictographic}\uFE0F\u200D]+\s*[：:]/u;
+  return raw.split('\n').some(function(l){return re.test(l.trim());}) && !re.test(raw.trim());
+}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderDialogue(raw){
+  var re=/^([\p{Extended_Pictographic}\uFE0F\u200D]+)\s*[：:]\s*/u, html='', turn=null, plain=[], seen=false;
+  var hasTurn=raw.split('\n').some(function(l){return re.test(l.trim());});
+  function flushTurn(){
+    if(!turn)return;
+    var t=turn.lines.filter(Boolean);
+    if(t.length) html+='<div class="dlg-row '+(turn.dragon?'dragon':'me')+'"><div class="dlg-avatar">'+turn.emoji+'</div><div class="dlg-bubble">'+t.map(esc).join('<br>')+'</div></div>';
+    turn=null;
+  }
+  function flushPlain(){
+    if(!plain.length)return;
+    html+='<div class="'+(!hasTurn?'dlg-text':seen?'dlg-after':'dlg-scene')+'">'+plain.map(esc).join('<br>')+'</div>';
+    plain=[];
+  }
+  raw.trim().split('\n').forEach(function(line){
+    line=line.trim();
+    if(!line){flushTurn();flushPlain();return;}
+    var m=line.match(re);
+    if(m){
+      flushTurn();flushPlain();seen=true;
+      turn={emoji:m[1],dragon:/[\u{1F409}\u{1F432}]/u.test(m[1]),lines:[line.slice(m[0].length)]};
+      return;
+    }
+    if(/^[（(].*[）)]$/.test(line)){flushTurn();flushPlain();html+='<div class="dlg-note">'+esc(line)+'</div>';return;}
+    if(turn){turn.lines.push(line);return;}
+    plain.push(line);
+  });
+  flushTurn();flushPlain();
+  return html;
+}
+
 function openM(id){
   var s=stories.find(function(x){return x.id===id;});if(!s)return;
   document.getElementById('mTag').textContent=s.tag;
   document.getElementById('mTitle').textContent=s.title;
   document.getElementById('mDate').textContent=fmt(s.date);
-  document.getElementById('mBody').innerHTML=s.body;
+  document.getElementById('mBody').innerHTML=s.raw?renderDialogue(s.raw):s.body;
   document.getElementById('overlay').classList.add('open');
 }
 function setA(cls,el){document.querySelectorAll(cls).forEach(function(b){b.classList.remove('active');});el.classList.add('active');}
 document.getElementById('f-all').onclick=function(){cur='all';setA('.filter-btn',this);render();};
-document.getElementById('f-hypno').onclick=function(){cur='hypno';setA('.filter-btn',this);render();};
-document.getElementById('f-journal').onclick=function(){cur='journal';setA('.filter-btn',this);render();};
+document.getElementById('f-message').onclick=function(){cur='message';setA('.filter-btn',this);render();};
+document.getElementById('f-dialogue').onclick=function(){cur='dialogue';setA('.filter-btn',this);render();};
+document.getElementById('f-story').onclick=function(){cur='story';setA('.filter-btn',this);render();};
 document.getElementById('s-new').onclick=function(){curSort='new';setA('.sort-btn',this);render();};
 document.getElementById('s-old').onclick=function(){curSort='old';setA('.sort-btn',this);render();};
 document.getElementById('overlay').onclick=function(e){if(e.target===this)this.classList.remove('open');};
