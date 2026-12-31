@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>關於我 — 語光龍行</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#E8CC7A;--gold-dim:#8A6B2A;
+  --black-deep:#04080C;--black-mid:#070E14;--black-soft:#0A1520;
+  --cyan:#00C4D4;--cyan-mid:#0099AA;--cyan-deep:#005F6E;
+  --text-gold:#E8CC7A;--text-light:#EEF8FA;--text-muted:#7BBFCC;
+}
+html{scroll-behavior:smooth}
+body{background:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;color:var(--text-light);margin:0}
+.nav{position:fixed;top:0;right:0;z-index:100;display:flex;background:rgba(4,8,12,0.92);backdrop-filter:blur(10px);border-bottom-left-radius:8px;border:0.5px solid rgba(0,196,212,.12);border-top:none;border-right:none}
+.nav a{padding:13px 20px;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:11px;letter-spacing:.28em;color:var(--text-muted);text-decoration:none;cursor:pointer;transition:color .3s;white-space:nowrap;display:inline-block}
+.nav a:hover{color:var(--text-gold)}
+.nav a+a{border-left:0.5px solid rgba(0,196,212,.1)}
+.nav-toggle{display:none;background:none;border:none;color:var(--text-muted);font-size:18px;padding:10px 18px;cursor:pointer;line-height:1;font-family:inherit}
+@media(max-width:700px){
+  .nav{flex-direction:column;align-items:stretch}
+  .nav-toggle{display:block;align-self:flex-end}
+  .nav a{display:none;text-align:right;border-left:none !important;border-top:0.5px solid rgba(0,196,212,.1)}
+  .nav.open a{display:block}
+}
+
+.ab-story-label{text-align:center;margin-bottom:40px}
+.ab-story-label .section-label{font-weight:400}
+.story-wrap{background:linear-gradient(180deg,#04080C,#060E12);padding:72px 40px}
+.story-inner{width:100%}
+.story-title-block{text-align:center;margin-bottom:40px}
+.story-cols{display:flex;align-items:center;gap:48px;max-width:720px;margin:0 auto;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.08);border-radius:12px;padding:40px}
+.story-img{width:260px;min-width:260px;max-width:260px;height:auto;border-radius:4px;border:0.5px solid rgba(201,168,76,.2);box-shadow:0 0 60px rgba(201,168,76,.08);flex-shrink:0}
+.story-text{flex:1;text-align:left;min-width:0}
+.story-text .story-body{text-align:left;margin-left:0;margin-right:0}
+@media(max-width:700px){.story-cols{flex-direction:column}.story-img{width:100%;max-width:100%;min-width:unset}.story-text{text-align:center}.story-text .story-body{text-align:center;margin-left:auto;margin-right:auto}}
+.section-label{font-size:11px;letter-spacing:.5em;color:var(--gold-dim);text-align:center;margin-bottom:12px;text-transform:uppercase}
+.section-title{font-size:clamp(20px,2.8vw,28px);font-weight:300;color:var(--text-gold);text-align:center;letter-spacing:.12em;line-height:1.75}
+.story-body{font-size:14px;line-height:2.2;color:var(--text-muted);text-align:center;margin-top:28px;max-width:640px;margin-left:auto;margin-right:auto}
+.tl-wrap{background:#060E12;padding:72px 40px 88px}
+.tl-head{text-align:center}
+.tl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:30px auto 60px;max-width:560px;font-size:12px;color:var(--text-muted);letter-spacing:.16em}
+.tl-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.tl{position:relative;width:fit-content;min-width:300px;max-width:100%;margin:0 auto;padding-left:44px}
+.tl-line,.tl-progress{position:absolute;left:11px;top:8px;width:1px}
+.tl-line{bottom:8px;background:rgba(201,168,76,.18)}
+.tl-progress{height:0;width:2px;margin-left:-.5px;background:linear-gradient(180deg,var(--gold),var(--cyan));box-shadow:0 0 12px rgba(0,196,212,.55)}
+.tl-item{position:relative;padding-bottom:30px;opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.tl-item:last-child{padding-bottom:0}
+.tl-item.on{opacity:1;transform:none}
+.tl-node{position:absolute;left:-39px;top:4px;width:12px;height:12px;border-radius:50%;background:#060E12;border:1.5px solid var(--c);box-shadow:0 0 0 4px #060E12;transition:background .6s,box-shadow .6s}
+.tl-item.on .tl-node{background:var(--c);box-shadow:0 0 14px var(--c),0 0 0 4px #060E12}
+.tl-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:20px}
+.tl-date{font-size:12px;letter-spacing:.3em;color:var(--c)}
+.tl-title{font-size:17px;color:var(--text-gold);letter-spacing:.08em;line-height:1.6;margin:4px 0 0}
+.tl-year{position:relative;padding-bottom:26px;margin-top:10px;opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.tl-year.on{opacity:1;transform:none}
+.tl-year-node{position:absolute;left:-37px;top:9px;width:8px;height:8px;background:#060E12;border:1.5px solid var(--gold);transform:rotate(45deg);box-shadow:0 0 0 4px #060E12;transition:background .6s,box-shadow .6s}
+.tl-year.on .tl-year-node{background:var(--gold);box-shadow:0 0 12px var(--gold),0 0 0 4px #060E12}
+.tl-year-num{font-size:24px;font-weight:300;letter-spacing:.3em;color:var(--gold-light);line-height:1.2}
+.tl-badge{padding:1px 10px;font-size:10.5px;letter-spacing:.14em;border:0.5px solid;border-radius:20px}
+.tl-badge.intl{color:var(--gold-light);border-color:var(--gold);background:rgba(201,168,76,.1)}
+.tl-badge.cert{color:var(--cyan);border-color:rgba(0,196,212,.5)}
+.tl-badge.course{color:var(--text-muted);border-color:rgba(123,191,204,.25)}
+.tl-note{text-align:center;font-size:11.5px;color:var(--gold-dim);letter-spacing:.12em;line-height:2;margin-top:52px}
+@media(prefers-reduced-motion:reduce){.tl-item,.tl-year{opacity:1;transform:none;transition:none}}
+@media(max-width:700px){.tl-wrap{padding:56px 24px 72px}}
+.final-cta{background:linear-gradient(170deg,#04080C,#071420);padding:100px 40px;text-align:center;position:relative;overflow:hidden}
+.final-cta-title{font-size:clamp(20px,3vw,30px);color:var(--text-gold);font-weight:300;letter-spacing:.15em;line-height:1.8;position:relative;z-index:1}
+.final-cta-sub{font-size:13px;color:var(--cyan);margin-top:18px;letter-spacing:.18em;position:relative;z-index:1}
+.cta-row{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap;position:relative;z-index:1}
+.btn-primary{padding:13px 40px;background:linear-gradient(135deg,#8A6B2A,#C9A84C);color:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:13px;letter-spacing:.28em;border:none;cursor:pointer;border-radius:2px;font-weight:500;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-primary:hover{box-shadow:0 6px 28px rgba(201,168,76,.35);transform:translateY(-1px)}
+.btn-secondary{padding:13px 40px;background:transparent;color:var(--cyan);font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:13px;letter-spacing:.28em;border:1px solid rgba(0,196,212,.4);cursor:pointer;border-radius:2px;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-secondary:hover{background:rgba(0,196,212,.07)}
+
+footer{background:#030608;padding:28px 40px;text-align:center;border-top:0.5px solid rgba(0,196,212,.08)}
+footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
+.story-wrap{padding-top:110px}
+@media(max-width:700px){.story-wrap{padding:88px 14px 64px}.story-cols{padding:28px 14px}.story-body{font-size:13px;letter-spacing:0}}
+.ab-letter{max-width:720px;margin:0 auto;padding:52px 40px;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.08);border-radius:12px;text-align:center;font-size:14px;line-height:2.3;letter-spacing:.06em;color:var(--text-muted)}
+.ab-letter p+p{margin-top:30px}
+.ab-letter .ab-closing{margin-top:44px;padding-top:36px;border-top:0.5px solid rgba(201,168,76,.25);color:var(--text-gold);font-size:16px;letter-spacing:.1em}
+@media(max-width:700px){.ab-letter{padding:36px 14px;font-size:13px;letter-spacing:0}.ab-letter .ab-closing{font-size:14px}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <button class="nav-toggle" aria-label="選單" aria-expanded="false">☰</button>
+  <a href="index.html">回首頁</a>
+  <a href="library.html">與龍對話</a>
+  <a href="index.html#services">服務項目</a>
+  <a href="index.html#testimonials">客戶見證</a>
+  <a href="booking.html">預約服務</a>
+</nav>
+
+<div class="story-wrap">
+  <div class="story-inner">
+    <div class="ab-story-label">
+      <h1 class="section-label">我的故事</h1>
+    </div>
+    <!-- 照片之後再放：在這裡加 <img class="story-img" src="..." alt="Mana"> -->
+    <article class="ab-letter">
+        <p>我花了好長的時間，想要找出自己到底有甚麼問題<br>
+為什麼痛苦、為什麼悲傷、為什麼人生如此無意義</p>
+        <p>在這漫漫的十年的探索之路上<br>
+我才終於明白我一直強裝堅強<br>
+背後是有多少的矛盾、嘆息、不安，層層疊疊的脆弱</p>
+        <p>我以為我已經在這條路上把照顧自己這件事<br>
+努力往前擺了<br>
+回頭卻發現我竟然不曉得怎麼討自己歡心<br>
+我連怎麼讓自己快樂都不知曉</p>
+        <p>但是龍族們總是告訴我<br>
+這些都是我的經歷，我經歷了所以我明白了<br>
+當我開始明白了，我才會學著放過自己<br>
+不再拿外在的評價與眼光苛責自己</p>
+        <p>一路走來有許多我覺得曾經後悔、做錯的選擇<br>
+但那些終究是我成長的養分</p>
+        <p>學習接納、學習放下、學習我可以有不同的面向<br>
+接納自己是可以有如此脆弱的時刻<br>
+在那個當下，發自內心由衷地感到我是如此努力了</p>
+        <p>我很努力地走在人間<br>
+走過背叛、批評、看輕、不被理解、不信任、不尊重<br>
+一切都是為了我可以好好照看自己<br>
+學習從心，好好認識自己和愛自己</p>
+        <p>祝福所有看到此文的你</p>
+        <p class="ab-closing">人生不會在學習身心靈後而平靜<br>
+而是學會能在浪潮跌宕的時刻，接住真實的自己</p>
+    </article>
+  </div>
+</div>
+
+<div class="tl-wrap" id="learning">
+  <div class="tl-head">
+    <p class="section-label">學習歷程</p>
+    <h2 class="section-title">走過的路，學會的工具</h2>
+  </div>
+  <div class="tl-legend">
+    <span style="--c:#C9A84C"><i></i>能量與溝通</span>
+    <span style="--c:#00C4D4"><i></i>自我探索</span>
+    <span style="--c:#A78BDA"><i></i>龍的世界</span>
+    <span style="--c:#E6A07A"><i></i>催眠</span>
+  </div>
+  <div class="tl" id="tl">
+    <div class="tl-line"></div>
+    <div class="tl-progress" id="tlProgress"></div>
+  </div>
+  <p class="tl-note">※ NGH 為國際認可之催眠師認證；其餘證書為坊間課程核發。</p>
+</div>
+
+<div class="final-cta">
+  <p class="section-label">開始你的旅程</p>
+  <h2 class="final-cta-title">你已經在路上了<br>如果想要一個人陪你一起探索</h2>
+  <p class="final-cta-sub">預約一次初談，讓我們一起踏上這趟旅程</p>
+  <div class="cta-row">
+    <a class="btn-primary" href="https://lin.ee/OZrtdg3" target="_blank">預約聊聊</a>
+    <a class="btn-secondary" href="booking.html">了解更多服務</a>
+  </div>
+</div>
+
+<footer>
+  <p>語光龍行　｜　意識清明 · 真實轉化</p>
+</footer>
+
+<script>
+document.querySelectorAll('.nav-toggle').forEach(function(btn){
+  var nav=btn.parentElement;
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.textContent=o?'✕':'☰';btn.setAttribute('aria-expanded',o);});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.textContent='☰';});});
+});
+</script>
+<script>
+(function(){
+  // 學習歷程資料：要新增或修改，只需編輯這個清單
+  // cat: energy 能量與溝通 / self 自我探索 / dragon 龍的世界 / hypno 催眠
+  // lv:  intl 國際認證 / cert 證書 / course 課程（badge 可自訂徽章文字）
+  var COLORS={energy:'#C9A84C',self:'#00C4D4',dragon:'#A78BDA',hypno:'#E6A07A'};
+  var LV={intl:'國際認證',cert:'證書',course:'課程'};
+  var TIMELINE=[
+    {d:'2024.02',t:'天使靈氣 初階',cat:'energy',lv:'cert'},
+    {d:'2024.04',t:'天使靈氣 進階',cat:'energy',lv:'cert'},
+    {d:'2024.09 – 11',t:'人類圖基礎實踐',cat:'self',lv:'course'},
+    {d:'2024.11',t:'天然花草能量商品製作班',cat:'energy',lv:'course'},
+    {d:'2024.12',t:'寵物溝通',cat:'energy',lv:'cert'},
+    {d:'2025.05',t:'龍族世界與能量療法',cat:'dragon',lv:'course'},
+    {d:'2025.06',t:'內在工程',cat:'self',lv:'course'},
+    {d:'2025.10',t:'SOH × NGH 催眠認證班',cat:'hypno',lv:'intl',badge:'NGH 國際認證'},
+    {d:'2026.10',t:'龍牌卡課程',cat:'dragon',lv:'course'},
+    {d:'2026.12',t:'心輪龍療癒',cat:'dragon',lv:'course'}
+  ];
+  var box=document.getElementById('tl'),bar=document.getElementById('tlProgress');
+  if(!box)return;
+  var lastYear='';
+  TIMELINE.forEach(function(it){
+    var y=it.d.slice(0,4);
+    if(y!==lastYear){
+      lastYear=y;
+      var yr=document.createElement('div');
+      yr.className='tl-year';
+      yr.innerHTML='<span class="tl-year-node"></span><span class="tl-year-num">'+y+'</span>';
+      box.appendChild(yr);
+    }
+    var el=document.createElement('div');
+    el.className='tl-item';
+    el.style.setProperty('--c',COLORS[it.cat]);
+    el.innerHTML='<span class="tl-node"></span>'+
+      '<div class="tl-top"><span class="tl-date">'+it.d+'</span><span class="tl-badge '+it.lv+'">'+(it.badge||LV[it.lv])+'</span></div>'+
+      '<div class="tl-title">'+it.t+'</div>';
+    box.appendChild(el);
+  });
+  var items=box.querySelectorAll('.tl-item,.tl-year');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -18% 0px',threshold:.1});
+    items.forEach(function(i){io.observe(i);});
+  }else{items.forEach(function(i){i.classList.add('on');});}
+  function prog(){
+    var r=box.getBoundingClientRect(),vh=window.innerHeight,
+        h=Math.max(0,Math.min(r.height-16,vh*0.62-r.top-8));
+    bar.style.height=h+'px';
+  }
+  window.addEventListener('scroll',prog,{passive:true});window.addEventListener('resize',prog);prog();
+})();
+</script>
+</body>
+</html>
