@@ -67,14 +67,6 @@ body{background:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;color
 .tl-note{text-align:center;font-size:11.5px;color:var(--gold-dim);letter-spacing:.12em;line-height:2;margin-top:52px}
 @media(prefers-reduced-motion:reduce){.tl-item,.tl-year{opacity:1;transform:none;transition:none}}
 @media(max-width:700px){.tl-wrap{padding:56px 24px 72px}}
-.final-cta{background:linear-gradient(170deg,#04080C,#071420);padding:100px 40px;text-align:center;position:relative;overflow:hidden}
-.final-cta-title{font-size:clamp(20px,3vw,30px);color:var(--text-gold);font-weight:300;letter-spacing:.15em;line-height:1.8;position:relative;z-index:1}
-.final-cta-sub{font-size:13px;color:var(--cyan);margin-top:18px;letter-spacing:.18em;position:relative;z-index:1}
-.cta-row{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap;position:relative;z-index:1}
-.btn-primary{padding:13px 40px;background:linear-gradient(135deg,#8A6B2A,#C9A84C);color:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:13px;letter-spacing:.28em;border:none;cursor:pointer;border-radius:2px;font-weight:500;transition:all .3s;text-decoration:none;display:inline-block}
-.btn-primary:hover{box-shadow:0 6px 28px rgba(201,168,76,.35);transform:translateY(-1px)}
-.btn-secondary{padding:13px 40px;background:transparent;color:var(--cyan);font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:13px;letter-spacing:.28em;border:1px solid rgba(0,196,212,.4);cursor:pointer;border-radius:2px;transition:all .3s;text-decoration:none;display:inline-block}
-.btn-secondary:hover{background:rgba(0,196,212,.07)}
 
 footer{background:#030608;padding:28px 40px;text-align:center;border-top:0.5px solid rgba(0,196,212,.08)}
 footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
@@ -87,6 +79,13 @@ footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
 .ab-date{display:block;margin-top:34px;text-align:right;font-size:11px;letter-spacing:.22em;color:var(--gold-dim)}
 .tl-badge.life{color:#8FC7A0;border-color:rgba(143,199,160,.45)}
 .tl-desc{font-size:12.5px;color:var(--text-muted);letter-spacing:.12em;line-height:1.9;margin-top:2px}
+.so-wrap{background:#060E12;padding:8px 24px 16px;text-align:center}
+.so-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:720px;margin:20px auto 0}
+.so-row a{flex:1;min-width:200px;padding:14px 12px;border:1px solid rgba(0,196,212,.3);border-radius:8px;text-decoration:none;transition:all .3s}
+.so-row a:hover,.so-row a:focus-visible{border-color:var(--gold);background:rgba(201,168,76,.07);transform:translateY(-2px)}
+.so-name{display:block;font-size:14px;letter-spacing:.2em;color:var(--text-gold)}
+.so-id{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.08em;color:var(--text-muted)}
+@media(max-width:700px){.so-row{flex-direction:column;max-width:300px}}
 </style>
 </head>
 <body>
@@ -137,6 +136,15 @@ footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
   </div>
 </div>
 
+<div class="so-wrap">
+  <p class="section-label">在這裡找到我</p>
+  <div class="so-row">
+    <a href="https://www.instagram.com/light_the_soul_333/" target="_blank" rel="noopener"><span class="so-name">Instagram</span><span class="so-id">light_the_soul_333</span></a>
+    <a href="https://www.threads.com/@light_the_soul_333" target="_blank" rel="noopener"><span class="so-name">Threads</span><span class="so-id">light_the_soul_333</span></a>
+    <a href="https://lin.ee/wcD6UXrd" target="_blank" rel="noopener"><span class="so-name">官方 LINE</span><span class="so-id">@231bkcha</span></a>
+  </div>
+</div>
+
 <div class="tl-wrap" id="learning">
   <div class="tl-head">
     <p class="section-label">學習歷程</p>
@@ -154,16 +162,6 @@ footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
     <div class="tl-progress" id="tlProgress"></div>
   </div>
   <p class="tl-note">※ NGH 為國際認可之催眠師認證；其餘證書為坊間課程核發。</p>
-</div>
-
-<div class="final-cta">
-  <p class="section-label">開始你的旅程</p>
-  <h2 class="final-cta-title">你已經在路上了<br>如果想要一個人陪你一起探索</h2>
-  <p class="final-cta-sub">預約一次初談，讓我們一起踏上這趟旅程</p>
-  <div class="cta-row">
-    <a class="btn-primary" href="https://lin.ee/OZrtdg3" target="_blank">預約聊聊</a>
-    <a class="btn-secondary" href="booking.html">了解更多服務</a>
-  </div>
 </div>
 
 <footer>
