@@ -28,7 +28,6 @@ body{background:#04080C;font-family:'LXGW WenKai TC','Noto Serif TC',serif;color
 }
 
 .ab-story-label{text-align:center;margin-bottom:40px}
-.ab-story-label .section-label{font-weight:400}
 .story-wrap{background:linear-gradient(180deg,#04080C,#060E12);padding:72px 40px}
 .story-inner{width:100%}
 .story-title-block{text-align:center;margin-bottom:40px}
@@ -86,6 +85,8 @@ footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
 .ab-letter .ab-closing{margin-top:44px;padding-top:36px;border-top:0.5px solid rgba(201,168,76,.25);color:var(--text-gold);font-size:16px;letter-spacing:.1em}
 @media(max-width:700px){.ab-letter{padding:36px 14px;font-size:13px;letter-spacing:0}.ab-letter .ab-closing{font-size:14px}}
 .ab-date{display:block;margin-top:34px;text-align:right;font-size:11px;letter-spacing:.22em;color:var(--gold-dim)}
+.tl-badge.life{color:#8FC7A0;border-color:rgba(143,199,160,.45)}
+.tl-desc{font-size:12.5px;color:var(--text-muted);letter-spacing:.12em;line-height:1.9;margin-top:2px}
 </style>
 </head>
 <body>
@@ -102,7 +103,7 @@ footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
 <div class="story-wrap">
   <div class="story-inner">
     <div class="ab-story-label">
-      <h1 class="section-label">我的故事</h1>
+      <h1 class="section-title">我的故事</h1>
     </div>
     <!-- 照片之後再放：在這裡加 <img class="story-img" src="..." alt="Mana"> -->
     <article class="ab-letter">
@@ -139,14 +140,15 @@ footer p{font-size:11px;color:var(--gold-dim);letter-spacing:.35em}
 <div class="tl-wrap" id="learning">
   <div class="tl-head">
     <p class="section-label">學習歷程</p>
-    <h2 class="section-title">走過的路，學會的工具</h2>
+    <h2 class="section-title">走過的路，學會的事</h2>
   </div>
   <div class="tl-legend">
     <span style="--c:#C9A84C"><i></i>能量與溝通</span>
     <span style="--c:#00C4D4"><i></i>自我探索</span>
     <span style="--c:#A78BDA"><i></i>龍的世界</span>
     <span style="--c:#E6A07A"><i></i>催眠</span>
-  </div>
+      <span style="--c:#8FC7A0"><i></i>生命印記</span>
+    </div>
   <div class="tl" id="tl">
     <div class="tl-line"></div>
     <div class="tl-progress" id="tlProgress"></div>
@@ -180,19 +182,24 @@ document.querySelectorAll('.nav-toggle').forEach(function(btn){
   // 學習歷程資料：要新增或修改，只需編輯這個清單
   // cat: energy 能量與溝通 / self 自我探索 / dragon 龍的世界 / hypno 催眠
   // lv:  intl 國際認證 / cert 證書 / course 課程（badge 可自訂徽章文字）
-  var COLORS={energy:'#C9A84C',self:'#00C4D4',dragon:'#A78BDA',hypno:'#E6A07A'};
-  var LV={intl:'國際認證',cert:'證書',course:'課程'};
+  var COLORS={energy:'#C9A84C',self:'#00C4D4',dragon:'#A78BDA',hypno:'#E6A07A',life:'#8FC7A0'};
+  var LV={intl:'國際認證',cert:'證書',course:'課程',life:'生命印記'};
   var TIMELINE=[
-    {d:'2024.02',t:'天使靈氣 初階',cat:'energy',lv:'cert'},
+    {d:'2024.02',t:'天使靈氣 初階',cat:'energy',lv:'cert',n:'自我療癒身心靈的起點'},
     {d:'2024.04',t:'天使靈氣 進階',cat:'energy',lv:'cert'},
     {d:'2024.09 – 11',t:'人類圖基礎實踐',cat:'self',lv:'course'},
-    {d:'2024.11',t:'天然花草能量商品製作班',cat:'energy',lv:'course'},
-    {d:'2024.12',t:'寵物溝通',cat:'energy',lv:'cert'},
-    {d:'2025.05',t:'龍族世界與能量療法',cat:'dragon',lv:'course'},
-    {d:'2025.06',t:'內在工程',cat:'self',lv:'course'},
-    {d:'2025.10',t:'SOH × NGH 催眠認證班',cat:'hypno',lv:'intl',badge:'NGH 國際認證'},
-    {d:'2026.10',t:'龍牌卡課程',cat:'dragon',lv:'course'},
-    {d:'2026.12',t:'心輪龍療癒',cat:'dragon',lv:'course'}
+    {d:'2024.11',t:'天然花草能量商品製作班',cat:'energy',lv:'course',n:'日常應用的魔法小物'},
+    {d:'2024.12',t:'寵物溝通',cat:'energy',lv:'cert',n:'學會從不同的角度看世界'},
+    {d:'2025.05',t:'龍族世界與能量療法',cat:'dragon',lv:'course',n:'與夥伴龍合作、四元素能量應用'},
+    {d:'2025.06',t:'內在工程',cat:'self',lv:'course',n:'薩古魯上師點化'},
+    {d:'2025.10',t:'SOH × NGH 催眠認證班',cat:'hypno',lv:'intl',badge:'NGH 國際認證',n:'能量清理、敲開外殼打破框架'},
+    {d:'2026.06',t:'英國靈性之旅',cat:'life',lv:'life',n:'身體健康的轉捩點'},
+    {d:'2026.08',t:'製作台灣水鹿巫士鼓「然」',cat:'life',lv:'life',n:'五感升級、開啟為地心與自己的擊鼓之路'},
+    {d:'2026.09',t:'製作雨笙「自在」',cat:'life',lv:'life'},
+    {d:'2026.10',t:'龍牌卡課程',cat:'dragon',lv:'course',n:'快速覺察當下的狀態'},
+    {d:'2026.12',t:'心輪龍療癒',cat:'dragon',lv:'course',n:'挖出所有以為過去的、沒意識到的脆弱'},
+    {d:'2026.12',t:'雨笙升級更新',cat:'life',lv:'life',n:'清明開闊'},
+    {d:'2026.12',t:'日本輕井澤放鬆之旅',cat:'life',lv:'life',n:'告別父親後，重新擁抱陰性能量'}
   ];
   var box=document.getElementById('tl'),bar=document.getElementById('tlProgress');
   if(!box)return;
@@ -211,7 +218,7 @@ document.querySelectorAll('.nav-toggle').forEach(function(btn){
     el.style.setProperty('--c',COLORS[it.cat]);
     el.innerHTML='<span class="tl-node"></span>'+
       '<div class="tl-top"><span class="tl-date">'+it.d+'</span><span class="tl-badge '+it.lv+'">'+(it.badge||LV[it.lv])+'</span></div>'+
-      '<div class="tl-title">'+it.t+'</div>';
+      '<div class="tl-title">'+it.t+'</div>'+(it.n?'<div class="tl-desc">'+it.n+'</div>':'');
     box.appendChild(el);
   });
   var items=box.querySelectorAll('.tl-item,.tl-year');
