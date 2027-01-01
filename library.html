@@ -65,19 +65,6 @@ body{background:var(--bg);font-family:'Noto Serif TC',serif;color:var(--amber-so
   100%{opacity:0;transform:translateY(-400px) translateX(var(--dx))}
 }
 
-/* 匿名信箱區 */
-.mailbox{background:linear-gradient(180deg,#0E0906,#150E09);padding:60px 32px;border-top:0.5px solid rgba(180,130,60,0.1)}
-.mailbox-inner{max-width:560px;margin:0 auto;text-align:center}
-.mailbox-label{font-size:10px;letter-spacing:.5em;color:var(--gold-dim);margin-bottom:12px;text-transform:uppercase}
-.mailbox-title{font-size:clamp(18px,2.5vw,24px);font-weight:300;color:var(--amber);letter-spacing:.1em;line-height:1.6;margin-bottom:10px}
-.mailbox-sub{font-size:12px;color:var(--text-muted);letter-spacing:.15em;line-height:1.9;margin-bottom:32px}
-.mailbox-form{display:flex;flex-direction:column;gap:14px}
-.mailbox-input{background:rgba(245,237,216,0.06);border:0.5px solid rgba(180,130,60,0.2);border-radius:3px;padding:14px 16px;font-family:'Noto Serif TC',serif;font-size:13px;color:var(--amber-soft);letter-spacing:.05em;outline:none;transition:border .3s;resize:none}
-.mailbox-input::placeholder{color:var(--text-muted)}
-.mailbox-input:focus{border-color:rgba(180,130,60,0.45)}
-.mailbox-btn{padding:12px 32px;background:linear-gradient(135deg,#7A5218,#D4962E);color:#0E0906;font-family:'Noto Serif TC',serif;font-size:12px;letter-spacing:.3em;border:none;border-radius:2px;cursor:pointer;transition:all .3s;align-self:center}
-.mailbox-btn:hover{box-shadow:0 4px 20px rgba(212,150,46,.3);transform:translateY(-1px)}
-.mailbox-success{font-size:12px;color:var(--amber);letter-spacing:.2em;margin-top:8px;display:none}
 
 /* modal */
 .overlay{display:none;position:fixed;inset:0;background:rgba(8,4,2,0.9);z-index:300;overflow-y:auto;padding:32px 16px;justify-content:center}
@@ -144,21 +131,6 @@ footer p{font-size:10px;color:var(--gold-dim);letter-spacing:.35em}
 
 <div class="cards" id="grid"></div>
 
-<!-- 匿名信箱 -->
-<section class="mailbox" style="position:relative">
-  <div class="particle-wrap" id="mailParticles"></div>
-  <div class="mailbox-inner">
-    <p class="mailbox-label">匿名信箱</p>
-    <h2 class="mailbox-title">有什麼想說的嗎</h2>
-    <p class="mailbox-sub">問題、感受、或只是想留下一句話<br>我會看到，視內容有機會公開回覆</p>
-    <div class="mailbox-form">
-      <textarea class="mailbox-input" id="msgText" rows="4" placeholder="寫下你想說的……"></textarea>
-      <button class="mailbox-btn" onclick="sendMsg()">投遞</button>
-      <p class="mailbox-success" id="msgOk">✦ 已收到，謝謝你的留言</p>
-    </div>
-  </div>
-</section>
-
 <div class="overlay" id="overlay">
   <div class="modal">
     <button class="modal-close" id="mClose">✕</button>
@@ -176,7 +148,7 @@ footer p{font-size:10px;color:var(--gold-dim);letter-spacing:.35em}
 <!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, runTransaction, push, set, onValue }
+import { getDatabase, ref, runTransaction, onValue }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -215,18 +187,6 @@ window.listenHearts = function(id) {
   });
 };
 
-// ── 匿名信箱 ──
-window.sendMsg = function() {
-  var txt = document.getElementById('msgText').value.trim();
-  if (!txt) return;
-  var newRef = push(ref(db, 'messages'));
-  set(newRef, { text: txt, time: new Date().toISOString() }).then(function() {
-    document.getElementById('msgText').value = '';
-    var ok = document.getElementById('msgOk');
-    ok.style.display = 'block';
-    setTimeout(function(){ ok.style.display = 'none'; }, 3000);
-  });
-};
 </script>
 
 <script>
@@ -443,7 +403,6 @@ function initParticles(id, count){
   }
 }
 initParticles('heroParticles',50);
-initParticles('mailParticles',28);
 </script>
 </body>
 </html>
