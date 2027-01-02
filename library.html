@@ -161,7 +161,7 @@ body{background:var(--bg);font-family:'Noto Serif TC',serif;color:var(--amber-so
 <!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, runTransaction, onValue }
+import { getDatabase, ref, runTransaction, onValue, set, increment }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -176,6 +176,19 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+
+// ── 瀏覽次數（不顯示在頁面上，只在 Firebase 主控台查看）──
+// 自己的裝置：網址後面加 ?me 開一次，之後就不計入
+try {
+  if (new URLSearchParams(location.search).has('me')) localStorage.setItem('skip_view', '1');
+  var isLive = location.hostname === 'light-the-soul.github.io';
+  if (isLive && !localStorage.getItem('skip_view') && !sessionStorage.getItem('viewed_library')) {
+    var day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
+    set(ref(db, 'views/library/' + day), increment(1))
+      .then(function() { sessionStorage.setItem('viewed_library', '1'); })
+      .catch(function() {});
+  }
+} catch (e) {}
 
 // ── 愛心 ──
 window.toggleHeart = function(id, el) {
